@@ -22,15 +22,20 @@ _SUPABASE_URL = "https://project.example.supabase.co"
 _ISSUER = f"{_SUPABASE_URL}/auth/v1"
 _CORS_ORIGIN = "https://finsight.example"
 _AUTH_USER_ID = "13f6e5bc-22a9-4e8b-8c5a-d5d363c3ec47"
+_TEST_SERVICE_SECRET = "9f8e7d6c5b4a39281726354453627180" * 2
 
 
 @pytest.fixture
-def api_client():
+def api_client(monkeypatch):
+    monkeypatch.setattr(settings, "EXPRESS_SERVICE_SECRET", _TEST_SERVICE_SECRET)
     app = create_app(
         resources_factory=lambda: {"customer": object()},
         cors_origins=[_CORS_ORIGIN],
     )
-    with TestClient(app) as client:
+    with TestClient(
+        app,
+        headers={"X-FinSight-Service-Auth": _TEST_SERVICE_SECRET},
+    ) as client:
         yield client
 
 

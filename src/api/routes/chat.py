@@ -10,6 +10,7 @@ from src.api.dependencies.auth import (
     AuthenticatedPrincipal,
     get_authenticated_principal,
 )
+from src.api.dependencies.service_auth import verify_express_service_auth
 from src.api.schemas.chat import ChatRequest, ChatResponse, SourceResponse
 from src.api.services import chat_service
 
@@ -22,6 +23,7 @@ router = APIRouter(prefix="/api/v1")
 def chat(
     payload: ChatRequest,
     request: Request,
+    _: None = Depends(verify_express_service_auth),
     principal: AuthenticatedPrincipal = Depends(get_authenticated_principal),
 ) -> ChatResponse:
     """Answer one authenticated question without trusting request-supplied roles."""

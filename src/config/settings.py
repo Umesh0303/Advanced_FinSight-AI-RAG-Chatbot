@@ -33,6 +33,7 @@ SUPABASE_JWT_AUDIENCE: Final[str] = os.getenv(
 SUPABASE_STORAGE_BUCKET: Final[str] = (
     os.getenv("SUPABASE_STORAGE_BUCKET") or "local-rag-documents"
 ).strip()
+EXPRESS_SERVICE_SECRET: Final[str | None] = os.getenv("EXPRESS_SERVICE_SECRET")
 API_CORS_ORIGINS: Final[str] = os.getenv("API_CORS_ORIGINS", "")
 
 # Project data and storage paths.

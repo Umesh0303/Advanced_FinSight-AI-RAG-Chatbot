@@ -36,6 +36,9 @@ services:
       - key: SUPABASE_STORAGE_BUCKET
         value: local-rag-documents
 
+      - key: EXPRESS_SERVICE_SECRET
+        sync: false
+
       - key: API_CORS_ORIGINS
         value: https://finsight-ai-1054.ai.studio,https://ais-dev-dfpxvum2dlpi4753mzterk-965437435161.asia-east1.run.app
 
